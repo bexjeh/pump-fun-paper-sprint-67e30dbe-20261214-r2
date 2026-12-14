@@ -77,8 +77,8 @@ function liquidationGain(state: BotState, mint: string): number {
   const vQuote = Number(curve.virtual_quote_reserves);
   const vTokens = Number(curve.virtual_token_reserves);
   if (tokens <= 0 || vTokens <= 0) return 0;
-  const grossOut = (vQuote * tokens) / (vTokens + tokens);
-  return (grossOut * FEE_HAIRCUT) / Number(holding.cost_lamports) - 1;
+  const markValue = tokens * (vQuote / vTokens);
+  return (markValue * FEE_HAIRCUT) / Number(holding.cost_lamports) - 1;
 }
 
 function pendingBuys(state: BotState): Map<string, number> {
