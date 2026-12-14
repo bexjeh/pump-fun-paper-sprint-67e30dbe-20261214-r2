@@ -179,7 +179,7 @@ await runBot({
 
     // 2) Pyramid adds on live positions, best gain first, up to the target.
     const held = [...state.positions.keys()]
-      .filter((mint) => !sellsPending.has(mint))
+      .filter((mint) => !sellsPending.has(mint) && tradedNow.includes(mint))
       .map((mint) => ({ mint, gain: liquidationGain(state, mint) }))
       .sort((a, b) => b.gain - a.gain);
     for (const { mint, gain } of held) {
