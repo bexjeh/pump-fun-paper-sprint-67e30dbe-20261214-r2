@@ -32,7 +32,7 @@ const MAX_HOLD_SLOTS = 1200;
 const COOLDOWN_SLOTS = 150;
 const RESERVE_SOL = 0.02;
 const FEE_HAIRCUT = 0.9875;
-const SLIPPAGE_BPS = 1000;
+const SLIPPAGE_BPS = 5000;
 
 interface PricePoint {
   slot: number;
